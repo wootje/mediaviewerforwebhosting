@@ -119,3 +119,5 @@ The original release's technical notes report a synthetic local test with **10,0
 ## License
 
 No license was supplied with the original project. A license has not been assigned in this package; the repository owner should select one before offering the code for reuse under open-source terms.
+
+<img src="https://img.shields.io/github/downloads/wootje/mediaviewerforwebhosting/total.svg"></img>
