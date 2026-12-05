@@ -1,4 +1,4 @@
-# MediaViewer 2.0 Lite
+# Media Viewer 2.0 Lite
 
 A compact, self-hosted PHP media browser for large collections of photos and videos. Place it in any directory on your web server: the directory containing `index.php` and `index.html` automatically becomes the media root. No database, external libraries, background jobs or writable cache directory are needed.
 
