@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; form-action 'none'">
+<title>MediaViewer Lite</title><link rel="stylesheet" href="style.css?v=2"><script src="viewer.js?v=2" defer></script>
+</head>
+<body>
+<header class="toolbar"><h1>MediaViewer <small>Lite</small></h1><nav aria-label="Navigatie"><button id="root" title="Hoofdmap">⌂ Root</button><button id="up" title="Bovenliggende map">↑ Omhoog</button><button id="back" title="Vorige map">← Terug</button><button id="refresh" title="Map opnieuw uitlezen">↻ Ververs</button></nav><div id="crumb" aria-label="Huidige map"></div><button id="theme" title="Licht/donker" aria-label="Licht/donker">◐ Thema</button></header>
+<div class="filters"><label class="search">Zoeken <input id="search" type="search" placeholder="Naam in huidige map…" autocomplete="off"></label><label>Type <select id="type"><option value="all">Alles</option><option value="image">Afbeeldingen</option><option value="video">Video's</option></select></label><label>Volgorde <select id="sort"><option value="asc">A–Z</option><option value="desc">Z–A</option></select></label><label>Per pagina <select id="limit"><option>50</option><option selected>100</option><option>200</option></select></label></div>
+<main>
+<section class="pane folders"><div class="panehead"><h2>Mappen</h2><span id="foldercount"></span></div><div class="scroll" id="folder-list"></div><div class="pager"><button id="fp" aria-label="Vorige mappenpagina">‹</button><span id="fpage"></span><button id="fn" aria-label="Volgende mappenpagina">›</button></div></section>
+<section class="pane files"><div class="panehead"><h2>Bestanden</h2><span id="filecount"></span></div><div class="scroll" id="file-list"></div><div class="pager"><button id="pp" aria-label="Vorige bestandenpagina">‹</button><span id="page"></span><button id="pn" aria-label="Volgende bestandenpagina">›</button></div></section>
+<section class="pane preview-pane"><div class="panehead"><h2>Voorbeeld</h2><span id="position"></span></div><div class="preview" id="preview"><p>Selecteer een afbeelding of video.</p></div><div class="selection" id="filename">Geen bestand geselecteerd</div><div id="details" class="details" aria-live="polite"></div><div class="actions"><button id="prev" title="Vorig bestand">‹ Vorige</button><button id="next" title="Volgend bestand">Volgende ›</button><button id="full">⛶ Groot</button><button id="play">▷ Dia's</button><button id="info">ⓘ Info</button><a id="original" class="button" target="_blank" rel="noopener noreferrer" aria-disabled="true">Origineel</a></div></section>
+</main>
+<footer><span id="status" role="status">Laden…</span><span class="version">v2.0 Lite · alleen huidige map</span></footer>
+<dialog id="viewer" aria-label="Grote mediaweergave"><div class="dialogbar"><span id="dialogname"></span><button id="dprev">‹ Vorige</button><button id="dnext">Volgende ›</button><button id="dplay">▷ Dia's</button><button id="close" autofocus>× Sluiten</button></div><div id="large" class="preview"></div></dialog>
+</body></html>
