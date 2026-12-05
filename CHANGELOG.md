@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 Lite
+
+- Added English, Dutch, Spanish, German, French, and Simplified Chinese interface translations.
+- New installations start in English. A toolbar selector applies and remembers the chosen language.
+- The active folder, filters, page, and selected media are preserved when switching languages.
+- Status messages, accessibility labels, number formatting, and date formatting follow the selected language.
+
 ## 2.0 Lite
 
 - Portable root based on the directory containing the application.

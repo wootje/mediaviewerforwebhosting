@@ -1,4 +1,4 @@
-MediaViewer 2.0 Lite — installatie en technische notities
+MediaViewer 2.1.0 Lite — installatie en technische notities
 
 INSTALLATIE
 Pak de ZIP uit in de map die als mediaroot dient, inclusief ajax/.
@@ -6,6 +6,12 @@ Vervang bestaande MediaViewer-bestanden. Laat de mediabestanden ongemoeid.
 Open index.php of index.html via HTTP(S). Geen database, cron, absolute paden,
 externe bibliotheken of schrijfbare cachemap nodig. PHP 8.1+ met Fileinfo.
 Getest met PHP 8.4. PHP 8.5 is beoogd, niet afzonderlijk getest.
+
+TAAL
+Engels is standaard. Kies rechtsboven Engels, Nederlands, Spaans, Duits,
+Frans of vereenvoudigd Chinees. De browser onthoudt je keuze.
+De taalwissel laat je huidige map, filters en voorbeeld actief.
+De standaardvideobediening volgt de taalinstellingen van je browser.
 
 WERKING
 - Alleen de huidige map wordt gescand, niet de onderliggende mappen.
@@ -37,7 +43,7 @@ media. Dit voorkomt NIET dat de webserver statische bestanden rechtstreeks serve
 De browsercache kan recent bekeken bestanden lokaal bewaren; voor gevoelige
 bestanden vervang de media Cache-Control header door private, no-store.
 
-TESTS
+EERDERE TESTS (2.0 LITE)
 PHP 8.4 syntax, Node JS syntax, HTTP op submap, 10.000 lege testbestanden en 500
 mappen, speciale tekens, details, traversal/symlinks, MIME-blokkade, HTTP 206/416,
 ETag 304 en MP4 range getest. 175.023 bytes JSON, mediaan 30,6 ms op lokale

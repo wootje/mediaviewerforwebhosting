@@ -1,19 +1,103 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; form-action 'none'">
-<title>MediaViewer Lite</title><link rel="stylesheet" href="style.css?v=2"><script src="viewer.js?v=2" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; form-action 'none'">
+  <title>MediaViewer Lite</title>
+  <link rel="stylesheet" href="style.css?v=2.1.0">
+  <script src="viewer.js?v=2.1.0" defer></script>
 </head>
 <body>
-<header class="toolbar"><h1>MediaViewer <small>Lite</small></h1><nav aria-label="Navigatie"><button id="root" title="Hoofdmap">⌂ Root</button><button id="up" title="Bovenliggende map">↑ Omhoog</button><button id="back" title="Vorige map">← Terug</button><button id="refresh" title="Map opnieuw uitlezen">↻ Ververs</button></nav><div id="crumb" aria-label="Huidige map"></div><button id="theme" title="Licht/donker" aria-label="Licht/donker">◐ Thema</button></header>
-<div class="filters"><label class="search">Zoeken <input id="search" type="search" placeholder="Naam in huidige map…" autocomplete="off"></label><label>Type <select id="type"><option value="all">Alles</option><option value="image">Afbeeldingen</option><option value="video">Video's</option></select></label><label>Volgorde <select id="sort"><option value="asc">A–Z</option><option value="desc">Z–A</option></select></label><label>Per pagina <select id="limit"><option>50</option><option selected>100</option><option>200</option></select></label></div>
-<main>
-<section class="pane folders"><div class="panehead"><h2>Mappen</h2><span id="foldercount"></span></div><div class="scroll" id="folder-list"></div><div class="pager"><button id="fp" aria-label="Vorige mappenpagina">‹</button><span id="fpage"></span><button id="fn" aria-label="Volgende mappenpagina">›</button></div></section>
-<section class="pane files"><div class="panehead"><h2>Bestanden</h2><span id="filecount"></span></div><div class="scroll" id="file-list"></div><div class="pager"><button id="pp" aria-label="Vorige bestandenpagina">‹</button><span id="page"></span><button id="pn" aria-label="Volgende bestandenpagina">›</button></div></section>
-<section class="pane preview-pane"><div class="panehead"><h2>Voorbeeld</h2><span id="position"></span></div><div class="preview" id="preview"><p>Selecteer een afbeelding of video.</p></div><div class="selection" id="filename">Geen bestand geselecteerd</div><div id="details" class="details" aria-live="polite"></div><div class="actions"><button id="prev" title="Vorig bestand">‹ Vorige</button><button id="next" title="Volgend bestand">Volgende ›</button><button id="full">⛶ Groot</button><button id="play">▷ Dia's</button><button id="info">ⓘ Info</button><a id="original" class="button" target="_blank" rel="noopener noreferrer" aria-disabled="true">Origineel</a></div></section>
-</main>
-<footer><span id="status" role="status">Laden…</span><span class="version">v2.0 Lite · alleen huidige map</span></footer>
-<dialog id="viewer" aria-label="Grote mediaweergave"><div class="dialogbar"><span id="dialogname"></span><button id="dprev">‹ Vorige</button><button id="dnext">Volgende ›</button><button id="dplay">▷ Dia's</button><button id="close" autofocus>× Sluiten</button></div><div id="large" class="preview"></div></dialog>
-</body></html>
+  <header class="toolbar">
+    <h1>MediaViewer <small>Lite</small></h1>
+    <nav aria-label="Navigation" data-i18n-label="navigation">
+      <button id="root" title="Go to the root folder" data-i18n="rootButton" data-i18n-title="rootHint">⌂ Root</button>
+      <button id="up" title="Go to the parent folder" data-i18n="upButton" data-i18n-title="upHint">↑ Up</button>
+      <button id="back" title="Go to the previous folder" data-i18n="backButton" data-i18n-title="backHint">← Back</button>
+      <button id="refresh" title="Reload the current folder" data-i18n="refreshButton" data-i18n-title="refreshHint">↻ Refresh</button>
+    </nav>
+    <div id="crumb" aria-label="Current folder" data-i18n-label="currentFolder"></div>
+    <button id="theme" title="Switch between light and dark themes" aria-label="Switch between light and dark themes" data-i18n="theme" data-i18n-title="themeHint" data-i18n-label="themeHint">◐ Theme</button>
+    <select id="language" aria-label="Language" title="Language" data-i18n-label="language" data-i18n-title="language">
+      <option value="en" lang="en">English</option>
+      <option value="nl" lang="nl">Nederlands</option>
+      <option value="es" lang="es">Español</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="zh-CN" lang="zh-CN">简体中文</option>
+    </select>
+  </header>
+  <div class="filters">
+    <label class="search">
+      <span data-i18n="search">Search</span>
+      <input id="search" type="search" placeholder="Name in current folder…" data-i18n-placeholder="searchHint" autocomplete="off">
+    </label>
+    <label>
+      <span data-i18n="type">Type</span>
+      <select id="type">
+        <option value="all" data-i18n="all">All</option>
+        <option value="image" data-i18n="images">Images</option>
+        <option value="video" data-i18n="videos">Videos</option>
+      </select>
+    </label>
+    <label>
+      <span data-i18n="sort">Sort</span>
+      <select id="sort"><option value="asc">A–Z</option><option value="desc">Z–A</option></select>
+    </label>
+    <label>
+      <span data-i18n="perPage">Per page</span>
+      <select id="limit"><option>50</option><option selected>100</option><option>200</option></select>
+    </label>
+  </div>
+  <main>
+    <section class="pane folders">
+      <div class="panehead"><h2 data-i18n="folders">Folders</h2><span id="foldercount"></span></div>
+      <div class="scroll" id="folder-list"></div>
+      <div class="pager">
+        <button id="fp" aria-label="Previous folder page" data-i18n-label="folderPrev">‹</button>
+        <span id="fpage"></span>
+        <button id="fn" aria-label="Next folder page" data-i18n-label="folderNext">›</button>
+      </div>
+    </section>
+    <section class="pane files">
+      <div class="panehead"><h2 data-i18n="files">Files</h2><span id="filecount"></span></div>
+      <div class="scroll" id="file-list"></div>
+      <div class="pager">
+        <button id="pp" aria-label="Previous file page" data-i18n-label="filePrev">‹</button>
+        <span id="page"></span>
+        <button id="pn" aria-label="Next file page" data-i18n-label="fileNext">›</button>
+      </div>
+    </section>
+    <section class="pane preview-pane">
+      <div class="panehead"><h2 data-i18n="preview">Preview</h2><span id="position"></span></div>
+      <div class="preview" id="preview"><p data-i18n="selectMedia">Select an image or video.</p></div>
+      <div class="selection" id="filename">No file selected</div>
+      <div id="details" class="details" aria-live="polite"></div>
+      <div class="actions">
+        <button id="prev" title="Previous file" data-i18n="prevButton" data-i18n-title="prevHint">‹ Prev</button>
+        <button id="next" title="Next file" data-i18n="nextButton" data-i18n-title="nextHint">Next ›</button>
+        <button id="full" title="Open large view" data-i18n="largeButton" data-i18n-title="largeHint">⛶ Large</button>
+        <button id="play" title="Start slideshow">▷ Slides</button>
+        <button id="info" title="Show size and modification date" data-i18n="info" data-i18n-title="infoHint">ⓘ Info</button>
+        <a id="original" class="button" target="_blank" rel="noopener noreferrer" aria-disabled="true" data-i18n="original">Original</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span id="status" role="status">Loading folder…</span>
+    <span class="version">v2.1.0 Lite · <span data-i18n="scope">current folder only</span></span>
+  </footer>
+  <dialog id="viewer" aria-label="Large media view" data-i18n-label="largeView">
+    <div class="dialogbar">
+      <span id="dialogname"></span>
+      <button id="dprev" title="Previous file" data-i18n="prevButton" data-i18n-title="prevHint">‹ Prev</button>
+      <button id="dnext" title="Next file" data-i18n="nextButton" data-i18n-title="nextHint">Next ›</button>
+      <button id="dplay" title="Start slideshow">▷ Slides</button>
+      <button id="close" autofocus data-i18n="close">× Close</button>
+    </div>
+    <div id="large" class="preview"></div>
+  </dialog>
+</body>
+</html>

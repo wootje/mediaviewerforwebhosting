@@ -1,14 +1,14 @@
-# Media Viewer 2.0 Lite
+# MediaViewer 2.1.0 Lite
 
 A compact, self-hosted PHP media browser for large collections of photos and videos. Place it in any directory on your web server: the directory containing `index.php` and `index.html` automatically becomes the media root. No database, external libraries, background jobs or writable cache directory are needed.
 
-**Version:** 2.0 Lite · **Interface:** Dutch · **Runtime:** PHP 8.1+ with Fileinfo
+**Version:** 2.1.0 Lite · **Interface:** English, Nederlands, Español, Deutsch, Français, 简体中文 · **Runtime:** PHP 8.1+ with Fileinfo
 
 [ Nederlandse documentatie ](docs/README.nl.md) · [Release notes](CHANGELOG.md) · [Security notes](SECURITY.md)
 
 ![Light desktop layout](docs/images/desktop-light.png)
 
-*Offline interface preview rendered from the shipped HTML and CSS using synthetic demo data. The documentation images are not evidence of live playback or a production installation.*
+*Interface preview from version 2.0 Lite with demo data. The language selector is new in 2.1.0.*
 
 ## Features
 
@@ -20,6 +20,7 @@ A compact, self-hosted PHP media browser for large collections of photos and vid
 - On-demand file size and modification date; selected media only.
 - Image preview, large view, previous/next, four-second photo slideshow and keyboard controls.
 - Native HTML video controls, metadata preload, HTTP byte ranges and ETag revalidation.
+- Six interface languages, with English as the default. The browser remembers your choice.
 - Light and dark themes; preference stored locally.
 - Path containment, hidden-file and symbolic-link rejection, extension and MIME checks on the PHP media endpoint.
 
@@ -33,7 +34,7 @@ A compact, self-hosted PHP media browser for large collections of photos and vid
 | --- | --- |
 | <img src="docs/images/mobile.png" alt="Mobile layout" width="260"> | ![Large image view](docs/images/large-view.png) |
 
-All five images are offline renderings of the original layout with demo content. The local browser policy blocked live HTTP navigation during packaging.
+These five offline previews show the compact layout from version 2.0 Lite.
 
 ## Requirements
 
@@ -49,7 +50,7 @@ PHP 8.5 is intended to be compatible, but has not been separately tested. The in
 
 ## Installation
 
-1. Download `MediaViewer-2.0-Lite-release.zip` from this repository's Releases section.
+1. Download `MediaViewer-2.1.0-Lite-release.zip` from this repository's Releases section.
 2. Back up any existing viewer files. Extract the archive into the desired media directory, retaining the `ajax/` folder.
 3. Keep your existing media files and subdirectories in place. Configure PHP and secure the entire directory if content is private (see below).
 4. Open `index.php` via HTTP(S). `index.html` also works, but `index.php` adds response security headers.
@@ -85,11 +86,13 @@ Open `http://127.0.0.1:8080/index.php` in your browser.
 
 ## Usage
 
-- **Root / Omhoog / Terug / Ververs:** root, parent, back and refresh.
-- **Zoeken / Type / Volgorde / Per pagina:** search, filter, sort and page size. Search is not recursive.
-- Select a file to preview it. **Info** requests its size and modification time.
-- **Vorige / Volgende / Groot / Dia's / Origineel:** previous, next, large view, photo slideshow and original media response.
-- Left/right arrows navigate selected files; Escape closes the large view.
+- In the top toolbar, choose **English**, **Nederlands**, **Español**, **Deutsch**, **Français** or **简体中文**. English is used until you make a choice. Changing the language keeps your current folder, filters, selected file and preview open.
+- **Root / Up / Back / Refresh** navigate and reload folders.
+- Use **Search**, **Type**, **Sort** and **Per page** to browse the current folder.
+- Select a file to preview it. **Info** displays its size and modification date using the selected language’s number and date formats.
+- **Prev / Next / Large / Slides / Original** control the media view. Use the left and right arrow keys to navigate or Escape to close the large view.
+
+The language setting affects MediaViewer’s own controls. Native video controls use the browser’s language settings.
 
 ## Supported file extensions
 
@@ -119,5 +122,3 @@ The original release's technical notes report a synthetic local test with **10,0
 ## License
 
 No license was supplied with the original project. A license has not been assigned in this package; the repository owner should select one before offering the code for reuse under open-source terms.
-
-<img src="https://img.shields.io/github/downloads/wootje/mediaviewerforwebhosting/total.svg"></img>

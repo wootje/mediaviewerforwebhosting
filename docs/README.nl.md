@@ -1,14 +1,14 @@
-# MediaViewer 2.0 Lite — Nederlandstalige handleiding
+# MediaViewer 2.1.0 Lite — Nederlandstalige handleiding
 
 MediaViewer is een compacte, zelfstandige PHP-webapplicatie voor het bekijken van afbeeldingen en video's. De map met `index.php` en `index.html` is automatisch de mediaroot. Je kunt de complete applicatie dus zonder configuratiewijzigingen naar een andere map verplaatsen.
 
 ![Desktopvoorbeeld](images/desktop-light.png)
 
-*Offline interfacevoorbeeld op basis van de originele HTML en CSS met fictieve demobestanden. Geen opname van een live installatie.*
+*Interfacevoorbeeld uit versie 2.0 Lite met demogegevens. De taalkeuze is nieuw in 2.1.0.*
 
 ## Installatie
 
-1. Download het installatiearchief `MediaViewer-2.0-Lite-release.zip` via GitHub Releases.
+1. Download het installatiearchief `MediaViewer-2.1.0-Lite-release.zip` via GitHub Releases.
 2. Maak bij een update een back-up van de oude applicatiebestanden.
 3. Pak het archief uit in de gewenste mediamap, inclusief de submap `ajax/`.
 4. Laat je bestaande foto's en video's staan. Beveilig de hele map op webserverniveau als deze privébestanden bevat.
@@ -16,10 +16,14 @@ MediaViewer is een compacte, zelfstandige PHP-webapplicatie voor het bekijken va
 
 PHP 8.1 of hoger en Fileinfo zijn vereist. PHP 8.4 is eerder getest; PHP 8.5 is beoogd compatibel maar niet apart getest. Geen database, cronjob, FFmpeg of schrijfbare cachemap vereist.
 
+## Taal kiezen
+
+MediaViewer start in het Engels. Open de taalkeuze rechtsboven en kies **English**, **Nederlands**, **Español**, **Deutsch**, **Français** of **简体中文** (vereenvoudigd Chinees). Je browser onthoudt de keuze. Bij het wisselen blijven je map, filters, selectie en voorbeeld actief. Ook meldingen, getallen en datums schakelen mee. De ingebouwde videobediening gebruikt de taalinstellingen van je browser.
+
 ## Functies
 
 - Drie compacte panelen: mappen, bestanden en voorbeeld.
-- Navigatie via Root, Omhoog, Terug en Ververs.
+- Navigatie via Hoofdmap, Omhoog, Terug en Ververs in de Nederlandse interface.
 - Zoeken binnen de huidige map, filter op type en sortering A–Z/Z–A.
 - 50, 100 of 200 regels per paneel; standaard 100.
 - Alleen de huidige map wordt gescand. Browsercache: 60 seconden, maximaal 12 mappen en 50.000 items totaal.
@@ -40,4 +44,4 @@ Gebruik HTTPS, schakel directory listing uit en beveilig de hele map inclusief s
 
 [Licht thema](images/desktop-light.png) · [Donker thema](images/desktop-dark.png) · [Mobiel](images/mobile.png) · [Videospeler](images/video-player.png) · [Grote weergave](images/large-view.png)
 
-De afbeeldingen zijn offline gerenderd met de daadwerkelijke HTML en CSS, met synthetische demogegevens. Een live browsertest kon niet plaatsvinden doordat de lokale browserpolicy toegang tot de PHP-testserver blokkeerde.
+Deze vijf offline voorbeelden tonen de compacte indeling uit versie 2.0 Lite.
